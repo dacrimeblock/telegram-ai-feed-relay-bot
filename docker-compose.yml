@@ -1,0 +1,15 @@
+services:
+  rss-mod-bot:
+    build: .
+    env_file: .env
+    environment:
+      - DATA_DIR=/data
+      - RUNTIME_DATA_DIR=/runtime-data
+    volumes:
+      - ./data:/data
+      - feedrelay_runtime:/runtime-data
+      - ./img:/app/img:ro
+    restart: unless-stopped
+
+volumes:
+  feedrelay_runtime:

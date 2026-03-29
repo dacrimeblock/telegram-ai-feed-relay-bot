@@ -1,0 +1,19 @@
+# Staging отключён. Запуск только вручную: docker compose -f docker-compose.staging.yml --profile staging up -d
+services:
+  rss-mod-bot-staging:
+    profiles: ["staging"]
+    build: .
+    env_file: .env.staging
+    environment:
+      - APP_ENV=staging
+      - DATA_DIR=/data
+      - RUNTIME_DATA_DIR=/runtime-data
+      - SAFETY_BLOCK_ON_PROTECTED_CHATS=1
+    volumes:
+      - ./data-staging:/data
+      - feedrelay_runtime_staging:/runtime-data
+      - ./img:/app/img:ro
+    restart: "no"
+
+volumes:
+  feedrelay_runtime_staging:

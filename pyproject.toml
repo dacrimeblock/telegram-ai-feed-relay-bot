@@ -1,0 +1,48 @@
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = [
+    "E501",   # line too long — enforced by formatter, not linter
+    "F401",   # unused imports — intentional re-exports
+    "F403",   # wildcard imports — used in helpers/__init__.py
+    "E402",   # module-level import not at top — lazy imports by design
+]
+
+[tool.ruff.lint.isort]
+known-first-party = [
+    "config", "storage", "rss", "llm", "llm_text", "llm_oneliner", "llm_hf",
+    "llm_digest", "llm_gate", "bot_helpers", "bot_state",
+    "bot", "utils", "openai_client", "page_fetcher", "quality_gate",
+    "publish_orchestrator", "x_api", "x_parser", "release_curation",
+    "huggingface_papers", "huggingface_hub_updates", "github_releases",
+    "source_ai", "blog_google_parser", "reddit_parser", "reddit_video",
+    "channel_backfill",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--cov=. --cov-report=term-missing --cov-report=html:htmlcov --cov-config=pyproject.toml"
+
+[tool.coverage.run]
+source = ["."]
+omit = [
+    "tests/*",
+    "backups/*",
+    "scripts/*",
+    "data/*",
+    "data-staging/*",
+    "htmlcov/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.",
+    "pass",
+]
+show_missing = true
+skip_empty = true
